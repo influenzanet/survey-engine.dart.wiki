@@ -25,22 +25,22 @@ where
 **data**: The operands of the expression i.e arguments can be of a `num` (integer) or `str`(string) type or `exp`(nested expression)
 
 ## 1. Logical operations
-By default the result of these operations have a `returnType` of `boolean`
-- and: 
-- or
-- not
+By default, the result of these operations have a `returnType` of `boolean`
+- *and*
+- *or*
+- *not*
 
-> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise for `str` a value containing an empty string is considered `False` otherwise as `True`
+> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise, for `str` a value containing an empty string is considered `False` otherwise as `True`
 
 ## 2. Comparison operations
-By default the result of these operations have a `returnType` of `boolean`
-- eq: Check for equality?
-- lt: Check for lesser than?
-- gt: Check for greater than?
-- lte: Check for lesser than or equal to?
-- gte: Check for greater than or equal to?
+By default, the result of these operations have a `returnType` of `boolean`
+- *eq*: Check for equality?
+- *lt*: Check for lesser than?
+- *gt*: Check for greater than?
+- *lte*: Check for lesser than or equal to?
+- *gte*: Check for greater than or equal to?
   
-> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise for `str` a value containing an empty string is considered `False` otherwise as `True`
+> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise, for `str` a value containing an empty string is considered `False` otherwise as `True`
 
 ## 3. Root reference operations
 - isDefined
