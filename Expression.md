@@ -64,7 +64,7 @@ var testExpr = {
 ```
 where 
 
-**operation**: The expression can be any one of these types :`getContext`,`getResponses`,`getRenderedItems`.
+**operation**: The expression can be any one of these types `getContext`,`getResponses`,`getRenderedItems`.
 
 - **getContext**: Returns the current value of `SurveyContext` instance.
 - **getResponses**: Returns the current value of the updated `responses` as an instance of a `SurveyGroupItemResponse`.
@@ -80,7 +80,7 @@ var obj = {
   'key': 'value'
 };
 ```
-. However, in the survey parser the expression must adhere to the following rules
+However, in the survey parser the expression must adhere to the following rules
 ***
 1. Expression can contain only two arguments
 2. The first argument must be a valid `Expression` and must return a `JSON` object on evaluation
@@ -91,7 +91,7 @@ var obj = {
 ```dart
 var arr = ['value','new value'];
 ```
-. However, in the survey parser the expression must adhere to the following rules
+However, in the survey parser the expression must adhere to the following rules
 *** 
 1. Expression can contain only two arguments
 2. The first argument must be a valid `Expression` and must return an `Array` object on evaluation
@@ -105,7 +105,7 @@ var obj = {
   'value': 'actualValue'
 };
 ```
-. However, in the survey parser the expression must adhere to the following rules
+However, in the survey parser the expression must adhere to the following rules
 
 ***
 1. Expression can contain only two arguments
