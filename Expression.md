@@ -25,33 +25,96 @@ where
 **data**: The operands of the expression i.e arguments can be of a `num` (integer) or `str`(string) type or `exp`(nested expression)
 
 ## 1. Logical operations
-By default the result of these operations have a `returnType` of `boolean`
-- and: 
-- or
-- not
+By default, the result of these operations have a `returnType` of `boolean`
+- **and**
+- **or**
+- **not**
 
-> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise for `str` a value containing an empty string is considered `False` otherwise as `True`
+> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise, for `str` a value containing an empty string is considered `False` otherwise as `True`
 
 ## 2. Comparison operations
-By default the result of these operations have a `returnType` of `boolean`
-- eq: Check for equality?
-- lt: Check for lesser than?
-- gt: Check for greater than?
-- lte: Check for lesser than or equal to?
-- gte: Check for greater than or equal to?
+By default, the result of these operations have a `returnType` of `boolean`
+- **eq**: Check for equality?
+- **lt**: Check for lesser than?
+- **gt**: Check for greater than?
+- **lte**: Check for lesser than or equal to?
+- **gte**: Check for greater than or equal to?
+
+## 3. Special operations
+- **isDefined**: This expression checks whether the first argument is either a valid `expression` or is a valid `value` in terms of `str`,`bool`,`float` or `num` and returns a `true` or `false` based on the checked condition. `isDefined` must have only one valid `ExpressionArg` for evaluation and contains no `returnType`. 
+For eg: the following `testExpr` returns `true`
+```
+var testExpr = {
+        'name': isDefined,
+        'data': [
+          {'dtype': 'num', 'num': 1},
+        ]
+      };
+```
   
-> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise for `str` a value containing an empty string is considered `False` otherwise as `True`
+> For evaluation purposes, `data` of a `num` type with a value of `0` is considered `False` and the rest as `True`. Likewise, for `str` a value containing an empty string is considered `False` otherwise as `True`
 
 ## 3. Root reference operations
-- isDefined
-- getContext
-- getResponses
-- getRenderedItems
+The **Root reference** operations are simple getters and they return certain parameters of the `SurveyItem` tree, during parsing of the `survey-engine`. They follow a general `Expression` syntax like:
 
-## 4. Object operations
-- getAttribute
-- getArrayItemAtIndex
-- getArrayItemByKey
+```
+var testExpr = {
+        'name': operation,
+      };
+```
+where 
+
+**operation**: The expression can be any one of these types :`getContext`,`getResponses`,`getRenderedItems`.
+
+- **getContext**: Returns the current value of `SurveyContext` instance.
+- **getResponses**: Returns the current value of the updated `responses` as an instance of a `SurveyGroupItemResponse`.
+- **getRenderedItems**: Returns the current value of the current rendered `survey items` as an instance of a `SurveyGroupItem`.
+
+## 4. Object and array operations
+The **Object and array operations** as the name suggests evaluates `Expression` based on the input `JSON` object or an `Array`. The operations perform getters on these objects but makes sure that these objects are evaluated first if they contain other expressions.
+
+- **getAttribute**: It is a simple JSON `value` getter for a `key`. For eg: a getAttribute with `obj` as a first argument and `key` as the next argument would return a `value`. 
+    
+```dart
+var obj = {
+  'key': 'value'
+};
+```
+. However, in the survey parser the expression must adhere to the following rules
+***
+1. Expression can contain only two arguments
+2. The first argument must be a valid `Expression` and must return a `JSON` object on evaluation
+3. The second argument must be a valid `String`  
+  ***
+- **getArrayItemAtIndex**: It is a simple Array `value` getter for an `index`. For eg: a getArrayItemAtIndex with `arr` as a first argument and `0` as the next argument would return a `value`. 
+    
+```dart
+var arr = ['value','new value'];
+```
+. However, in the survey parser the expression must adhere to the following rules
+*** 
+1. Expression can contain only two arguments
+2. The first argument must be a valid `Expression` and must return an `Array` object on evaluation
+3. The second argument must be a valid `whole number`  
+*** 
+- **getArrayItemByKey**:  It is a simple Array `value` getter for an `key` in a `JSON`. For eg: a getArrayItemByKey with `obj` as a first argument and `keyRef` as the next argument would return a `actualValue`. 
+    
+```dart
+var obj = {
+  'key': 'keyRef'
+  'value': 'actualValue'
+};
+```
+. However, in the survey parser the expression must adhere to the following rules
+
+***
+1. Expression can contain only two arguments
+2. The first argument must be a valid `Expression` and must return a `JSON` object on evaluation
+3. The returned `JSON` object must have a `key` and a `value` as a key pair. Please refer the example `obj` above.
+4. The second argument must be a valid `String`
+***
+
+---WIP
 - getObjByHierarchicalKey
 - getResponseItem
 - getSurveyItemValidation
