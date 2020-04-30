@@ -6,7 +6,7 @@ An `Expression` data model has a set of attributes containing arguments a.k.a `d
 
 The **Logical** and **Comparison** operations follow a general `Expression` syntax like:
 
-```
+```dart 
 var testExpr = {
         'name': operation,
         'returnType': type,
@@ -43,7 +43,7 @@ By default, the result of these operations have a `returnType` of `boolean`
 ## 3. Special operations
 - **isDefined**: This expression checks whether the first argument is either a valid `expression` or is a valid `value` in terms of `str`,`bool`,`float` or `num` and returns a `true` or `false` based on the checked condition. `isDefined` must have only one valid `ExpressionArg` for evaluation and contains no `returnType`. 
 For eg: the following `testExpr` returns `true`
-```
+```dart
 var testExpr = {
         'name': isDefined,
         'data': [
@@ -57,7 +57,7 @@ var testExpr = {
 ## 3. Root reference operations
 The **Root reference** operations are simple getters and they return certain parameters of the `SurveyItem` tree, during parsing of the `survey-engine`. They follow a general `Expression` syntax like:
 
-```
+```dart
 var testExpr = {
         'name': operation,
       };
