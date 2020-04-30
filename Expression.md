@@ -92,7 +92,7 @@ However, in the survey parser the expression must adhere to the following rules
 var arr = ['value','new value'];
 ```
 However, in the survey parser the expression must adhere to the following rules
-*** 
+
 1. Expression can contain only two arguments
 2. The first argument must be a valid `Expression` and must return an `Array` object on evaluation
 3. The second argument must be a valid `whole number`  
@@ -114,7 +114,76 @@ However, in the survey parser the expression must adhere to the following rules
 4. The second argument must be a valid `String`
 ***
 
----WIP
-- getObjByHierarchicalKey
-- getResponseItem
-- getSurveyItemValidation
+- **getObjByHierarchicalKey**: This expression is dependent on the survey models/response models unlike other expressions which can be understood in a generalised manner. The model or `JSON` structure here needs to follow a hierarchical structure for this operation to work. The general structure of the `JSON` object must be as given below
+- 
+```dart
+var obj= {
+  'key': 'G0'
+    'items':[
+    {
+      'key': 'G0.S1'
+      'someAttrib':1 // This obj is a simple structure however items can contain nested obj's
+    }
+  ]
+};
+```
+If the expression is evaluated on the `obj` as the first argument and 'G0.S1' as the second argument, then a `JSON` value of `{
+      'key': 'G0.S1'
+      'someAttrib':1 
+    }` would be returned.
+
+However, in the survey parser the expression must adhere to the following rules
+
+***
+1. Expression can contain only two arguments
+2. The first argument must be a valid `Expression` and must return a `JSON` object on evaluation
+3. The returned `JSON` object must have a `key` and a `value` as a key pair. Please refer the example `obj` above.
+4. The second argument must be a valid `String`
+***
+- **getResponseItem**: This is a special form of **getObjByHierarchicalKey** expression. It returns a specific _ResponseItem_ instance on providing an object and a _ResponseItem_ key. The expression literally translates into the following
+```dart
+var expr={
+      'name': 'getObjByHierarchicalKey',
+      'data': [
+        {
+          'dtype': 'exp',
+          'exp': {
+            'name': 'getAttribute',
+            'data': [
+              {
+                'dtype': 'exp',
+                'exp': {
+                  'name': 'getObjByHierarchicalKey',
+                  'data': [
+                    {
+                      'dtype': 'exp',
+                      'exp': {'name': 'getResponses'}
+                    },
+                    {'str': parentGroup}
+                  ]
+                }
+              },
+              {'str': 'response'}
+            ]
+          }
+        },
+        {'str': responseItem}
+      ]
+    };
+```
+Here the `parentGroup` (first argument) is the parent reference structure pointing to the parent of the _ResponseItem_ group and the `responseItem` (the second argument) pointing to one of the `items` in the `parentGroup` of the _ResponseItem_ instance. The rules are
+***
+1. Expression can contain only two arguments
+2. The first argument must be a valid `String` and must be a valid `key` in atleast one instance of the _ResponseItem_ model
+3. The second argument ust be a valid `String` and must be a valid `key` in atleast one instance of the _ResponseItem_ model
+***
+The expression evaluates to `null` on failure of any of the above rules.
+
+- **getSurveyItemValidation**: This is a special form of **getObjByHierarchicalKey** expression. It returns a `boolean` value on evaluating the `validations` of an instance of the `SurveySingleItem` module. 
+The rules that must be followed for operands are
+***
+1. Expression can contain only two arguments
+2. The first argument must be a valid `JSON` holding an instance of the _SurveySingleItem_ model or it can be a `String` with a value of `this`. `this` evaluates temporary items in the parser.
+3. The second argument ust be a valid `String` and must be a valid `key` in atleast one instance of the  _SurveySingleItem_ model
+***
+The expression evaluates to `null` on failure of any of the above rules.
