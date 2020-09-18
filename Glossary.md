@@ -1,4 +1,4 @@
-# Glossary
+# Quick attribute reference
 
 The page provides a short summary of some of the important atttributes used in _survey_model_.
 
@@ -13,7 +13,7 @@ The page provides a short summary of some of the important atttributes used in _
 | exp, str, num | Holds the actual data values of the expression argument                           |                                                                                      |
 ## ItemComponent
 
-| Attribute        | Significance                                                                        | Comments/ Examples                                                                                                                                                                             |   |
+| Attribute        | Meaning                                                                        | Comments/ Examples                                                                                                                                                                             |   |
 |------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
 | role             | Identifies   the kind of ItemComponent element                                      | Role like title, text, warning is identified as DisplayComponent.                                                                                                                              |   |
 | displayCondition | Identifies whether the item needs to be displayed or not                            | Holds a boolean value   containing only true or false                                                                                                                                          |   |
